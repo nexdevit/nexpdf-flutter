@@ -93,4 +93,16 @@ void main() {
     expect(find.byKey(const ValueKey('search')), findsOneWidget);
     doc.dispose();
   }, skip: skip != null);
+
+  // Runs last: the license is process-wide. NEXPDF_LICENSE is a key or license.xml path for platform
+  // $NEXPDF_PLATFORM (default "server") and app id $NEXPDF_APP_ID (default "sdk-tests").
+  final license = Platform.environment['NEXPDF_LICENSE'] ?? '';
+  test('activates trial and commercial licenses', () {
+    expect(() => sdk.activateLicense('garbage', appId: 'x', platform: 'server'), throwsA(isA<NexPdfException>()));
+    final key = File(license).existsSync() ? File(license).readAsStringSync() : license;
+    final code = sdk.activateLicense(key,
+        appId: Platform.environment['NEXPDF_APP_ID'] ?? 'sdk-tests', platform: Platform.environment['NEXPDF_PLATFORM'] ?? 'server');
+    // 2 = commercial, 1 = trial: both are a successful activation.
+    expect(code, inInclusiveRange(1, 2));
+  }, skip: skip ?? (license.isEmpty ? 'set NEXPDF_LICENSE' : null));
 }

@@ -121,13 +121,15 @@ class NexPdfFlutter {
 
   /// Activates a license (key or XML) for [appId] (bundle id / package name).
   /// Without a license the SDK is view-only and stamps a watermark.
-  void activateLicense(String license, {required String appId, String? platform}) {
-    final ok = using((arena) => _activate(
+  /// Returns 2 for a commercial license or 1 for a trial; throws [NexPdfException] otherwise.
+  int activateLicense(String license, {required String appId, String? platform}) {
+    final code = using((arena) => _activate(
           license.toNativeUtf8(allocator: arena),
           (platform ?? NexPdfFlutter.platform).toNativeUtf8(allocator: arena),
           appId.toNativeUtf8(allocator: arena),
         ));
-    if (ok != 1) throw NexPdfException(lastError() ?? 'license activation failed');
+    if (code < 1) throw NexPdfException(lastError() ?? 'license activation failed');
+    return code;
   }
 
   /// The error message of the last failed call on this thread, if any.

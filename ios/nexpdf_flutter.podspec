@@ -4,7 +4,7 @@
 #   pod 'NexPdfUI', :path => '<NexPDF SDK>/sdks/swift'
 Pod::Spec.new do |s|
   s.name             = "nexpdf_flutter"
-  s.version          = "1.0.0"
+  s.version          = "1.0.1"
   s.summary          = "NexPDF for Flutter: the native NexPDF reader, customised with the shared UI configuration"
   s.license          = { :type => "Commercial" }
   s.authors          = "NexPDF"
