@@ -4,7 +4,7 @@
 > The NexPDF engine it calls is proprietary and distributed separately as binaries; viewing works
 > without a key, and every other feature needs a NexPDF license key. The engine for each release is
 > attached to this repository's [Releases](../../releases). Synced from the NexPDF source tree at
-> commit `1fafee2`.
+> commit `6b89202`.
 
 
 - **`NexPdfReader`** presents the complete native reader, the same screen as in the iOS and Android SDKs, from Dart.

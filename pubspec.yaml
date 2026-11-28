@@ -1,6 +1,6 @@
 name: nexpdf_flutter
 description: NexPDF for Flutter — PDF rendering over dart:ffi, a configurable Flutter viewer and the native NexPDF reader (iOS, Android).
-version: 0.1.0
+version: 1.0.0
 publish_to: none
 
 environment:
