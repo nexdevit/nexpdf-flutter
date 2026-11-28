@@ -1,0 +1,28 @@
+// Android side of the nexpdf Flutter plugin: the reader comes from the NexPDF Android SDK (sdks/android).
+group "com.nexpdf.flutter"
+version "0.1.0"
+
+apply plugin: "com.android.library"
+
+android {
+    namespace "com.nexpdf.flutter"
+    compileSdk 35
+    defaultConfig { minSdk 24 }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+repositories {
+    google()
+    mavenCentral()
+    // nexpdf-android maven: the AAR built by sdks/android/build-aar.sh (in this SDK), or ~/.m2 with --m2.
+    maven { url = uri("${projectDir}/../../android/maven") }
+    mavenLocal()
+}
+
+dependencies {
+    // Either the published AAR or the source project (include ':nexpdf-android' in settings.gradle).
+    implementation(findProject(":nexpdf-android") ?: "com.nexpdf:nexpdf-android:0.1.0")
+}
