@@ -3,7 +3,7 @@
 > This repository holds the open-source (MIT) bindings and viewer components of **NexPDF**, a commercial PDF SDK.
 > The NexPDF engine it calls is proprietary and distributed separately as binaries; viewing works
 > without a key, and every other feature needs a NexPDF license key. Synced from the NexPDF source
-> tree at commit `75cef4a`.
+> tree at commit `f43c339`.
 
 
 - **`NexPdfReader`** presents the complete native reader, the same screen as in the iOS and Android SDKs, from Dart.
