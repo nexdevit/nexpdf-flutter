@@ -21,7 +21,7 @@ flutter:
   plugin:
     platforms:
       android:
-        package: com.nexpdf.flutter
+        package: com.nexdevit.nexpdf.flutter
         pluginClass: NexPdfReaderPlugin
       ios:
         pluginClass: NexPdfReaderPlugin

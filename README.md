@@ -2,8 +2,9 @@
 
 > This repository holds the open-source (MIT) bindings and viewer components of **NexPDF**, a commercial PDF SDK.
 > The NexPDF engine it calls is proprietary and distributed separately as binaries; viewing works
-> without a key, and every other feature needs a NexPDF license key. Synced from the NexPDF source
-> tree at commit `f43c339`.
+> without a key, and every other feature needs a NexPDF license key. The engine for each release is
+> attached to this repository's [Releases](../../releases). Synced from the NexPDF source tree at
+> commit `1fafee2`.
 
 
 - **`NexPdfReader`** presents the complete native reader, the same screen as in the iOS and Android SDKs, from Dart.
@@ -49,7 +50,7 @@ If a file cannot be opened, `open` throws `NexPdfException` with the engine's re
 
 ## Setup
 
-- **Android:** the plugin depends on the NexPDF Android SDK. Use either the `:nexpdf-android` project or the `com.nexpdf:nexpdf-android` AAR.
+- **Android:** the plugin depends on the NexPDF Android SDK. Use either the `:nexpdf-android` project or the `com.nexdevit:nexpdf-android` AAR.
 - **iOS:** run `scripts/build-ios-xcframework.sh`. Then add the core and reader pods to `ios/Podfile`:
 
   ```ruby

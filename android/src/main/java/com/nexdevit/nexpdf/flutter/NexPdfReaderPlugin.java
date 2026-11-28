@@ -1,4 +1,4 @@
-package com.nexpdf.flutter;
+package com.nexdevit.nexpdf.flutter;
 
 import android.app.Activity;
 import android.content.Context;
@@ -9,7 +9,7 @@ import android.os.Looper;
 
 import androidx.annotation.NonNull;
 
-import com.nexpdf.ui.NexPdfReaderActivity;
+import com.nexdevit.nexpdf.ui.NexPdfReaderActivity;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -23,7 +23,7 @@ import io.flutter.plugin.common.EventChannel;
 import io.flutter.plugin.common.MethodCall;
 import io.flutter.plugin.common.MethodChannel;
 
-/** Opens the NexPDF reader (com.nexpdf.ui.NexPdfReaderActivity) from Dart: channels nexpdf/reader(+/events). */
+/** Opens the NexPDF reader (com.nexdevit.nexpdf.ui.NexPdfReaderActivity) from Dart: channels nexpdf/reader(+/events). */
 public final class NexPdfReaderPlugin implements FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandler, EventChannel.StreamHandler {
     private MethodChannel methods;
     private EventChannel events;
