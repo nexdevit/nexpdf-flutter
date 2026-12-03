@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/services.dart';
 
@@ -14,6 +15,23 @@ class NexPdfReaderEvent {
 
   @override
   String toString() => 'NexPdfReaderEvent($type, $data)';
+}
+
+/// What the reader hands back when it closes (see [NexPdfReader.openForResult]).
+class NexPdfReaderResult {
+  /// The document's file name.
+  final String fileName;
+
+  /// The document was changed in the reader (an edit, undo/redo, OCR, a signature).
+  final bool modified;
+
+  /// The saved PDF with every change applied; null when [modified] is false (keep your own copy).
+  final Uint8List? bytes;
+
+  const NexPdfReaderResult({required this.fileName, required this.modified, this.bytes});
+
+  @override
+  String toString() => 'NexPdfReaderResult($fileName, modified: $modified, ${bytes?.length ?? 0} bytes)';
 }
 
 /// The ready-made native reader of the NexPDF iOS / Android SDKs, customised with [NexPdfUIConfig]:
@@ -44,6 +62,36 @@ class NexPdfReader {
       'fileName': fileName,
       'config': config.toJsonString(),
     });
+  }
+
+  /// Like [open], but completes when the reader is closed, with the edited document: nothing the
+  /// user changed is lost when the reader goes away. The saved bytes come through a temporary file
+  /// that is read and deleted here. When the host activity is destroyed meanwhile (Android), the
+  /// future fails and the edits stay in the reader's own recovery state, not in this app.
+  static Future<NexPdfReaderResult> openForResult(
+      {Uint8List? document, String fileName = 'document.pdf', NexPdfUIConfig config = const NexPdfUIConfig()}) async {
+    final r = await _methods.invokeMapMethod<String, Object?>('openForResult', {
+      'document': document,
+      'fileName': fileName,
+      'config': config.toJsonString(),
+    });
+    final name = (r?['fileName'] as String?) ?? fileName;
+    final path = r?['path'] as String?;
+    Uint8List? bytes;
+    if (r?['modified'] == true && path != null) {
+      final f = File(path);
+      try {
+        bytes = await f.readAsBytes();
+      } finally {
+        try {
+          await f.delete();
+          // iOS keeps each result in its own directory.
+          final dir = f.parent;
+          if (dir.path.contains('/NexPdfReader/results/')) await dir.delete(recursive: true);
+        } catch (_) {}
+      }
+    }
+    return NexPdfReaderResult(fileName: name, modified: bytes != null, bytes: bytes);
   }
 
   /// Closes the reader if it is open.
